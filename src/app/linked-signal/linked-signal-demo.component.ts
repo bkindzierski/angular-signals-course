@@ -26,8 +26,19 @@ export class LinkedSignalDemoComponent {
   ];
 
   selectedCourse = signal<string | null>("BEGINNERS");
+  //signal(1);
 
-  quantity = signal(1);
+  quantity = linkedSignal({
+    //source: this.selectedCourse,
+    source: () => ({courseCode: this.selectedCourse}),
+    computation: (source, previous) => {
+      console.log(`linkedSignal sourse: `, source.courseCode());
+      console.log(`linkedSignal previous: `, previous);
+      return this.courses.find(c => c.code === source.courseCode())?.defaultQuantity ?? 1
+    }
+  }) 
+
+
 
   constructor() {
 

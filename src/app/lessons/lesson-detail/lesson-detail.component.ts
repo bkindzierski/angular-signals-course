@@ -14,6 +14,30 @@ import {MessagesService} from "../../messages/messages.service";
 })
 export class LessonDetailComponent {
 
+    lesson = input.required<Lesson | null>()
+    lessonUpdated = output<Lesson>()
+    cancel = output();
 
+
+    lessonsService = inject(LessonsService);
+    messageService = inject(MessagesService);
+
+
+    async onSave(description: string){
+        try{
+            const lesson = this.lesson();
+            const updatedLesson = await this.lessonsService.saveLesson(lesson!.id, {description});
+            this.lessonUpdated.emit(updatedLesson);
+        }
+        catch(err){
+            console.error(err);
+            this.messageService.showMessage(`Error saving lesson!`, `error`)
+        }
+    }
+
+
+    onCancel(){
+        this.cancel.emit();
+    }
 
 }
